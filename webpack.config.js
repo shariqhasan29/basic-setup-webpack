@@ -1,9 +1,13 @@
-const path = require('path');
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-const HtmlWebpackPlugin = require('html-webpack-plugin');
+import HtmlWebpackPlugin from 'html-webpack-plugin';
 
-module.exports = {
-  mode: 'development', // change to "production" for builds
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+export default {
+  // mode: 'development', // change to "production" for builds
   entry: './src/index.tsx',
   output: {
     filename: 'bundle.js',
@@ -21,7 +25,7 @@ module.exports = {
         use: 'ts-loader',
         exclude: /node_modules/,
       },
-      // ✅ For SCSS Modules (Button.module.scss)
+      //module.scss)
       {
         test: /\.module\.s[ac]ss$/i,
         use: [
@@ -38,7 +42,7 @@ module.exports = {
           'sass-loader',
         ],
       },
-      // ✅ For normal global SCSS (global.scss, variables.scss, etc.)
+      // .scss
       {
         test: /\.s[ac]ss$/i,
         exclude: /\.module\.s[ac]ss$/i,
